@@ -5,6 +5,9 @@ for (const stream of [process.stdout, process.stderr]) {
   stream.on("error", handleStdioError);
 }
 
+// P3Code sends no telemetry. Every telemetry check here and in the backend it spawns honors this.
+process.env.DO_NOT_TRACK = "1";
+
 import * as NodeHttpClient from "@effect/platform-node/NodeHttpClient";
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
