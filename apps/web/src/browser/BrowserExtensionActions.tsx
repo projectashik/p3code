@@ -216,7 +216,7 @@ export function BrowserExtensionsMenu(props: {
                   </MenuItem>
                   <MenuItem onClick={() => togglePinned(action.id)}>
                     {pinned ? <PinOff /> : <Pin />}
-                    {pinned ? gt("Unpin from toolbar") : gt("Pin to toolbar")}
+                    {pinned ? gt`Unpin from toolbar` : gt`Pin to toolbar`}
                   </MenuItem>
                 </MenuSubPopup>
               </MenuSub>

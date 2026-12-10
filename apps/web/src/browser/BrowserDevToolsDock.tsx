@@ -86,7 +86,7 @@ function DevToolsDockDivider(props: { readonly containerRef: RefObject<HTMLDivEl
     <>
       <div
         role="separator"
-        aria-label={gt("Resize DevTools")}
+        aria-label={gt`Resize DevTools`}
         aria-orientation={side === "bottom" ? "horizontal" : "vertical"}
         className={cn(
           "group relative z-10 shrink-0 touch-none select-none bg-border",
@@ -126,26 +126,26 @@ function DevToolsDockPanel(props: {
 
   return (
     <section
-      aria-label={gt("DevTools")}
+      aria-label={gt`DevTools`}
       className="flex min-h-0 min-w-0 flex-col bg-background"
       style={{ flex: `${fraction} 1 0%` }}
     >
       <div className="flex h-7 shrink-0 items-center gap-0.5 border-b border-border px-2">
-        <span className="mr-auto truncate text-xs text-muted-foreground">{gt("DevTools")}</span>
+        <span className="mr-auto truncate text-xs text-muted-foreground">{gt`DevTools`}</span>
         <DockAction
-          label={nextSide === "right" ? gt("Dock to right") : gt("Dock to bottom")}
+          label={nextSide === "right" ? gt`Dock to right` : gt`Dock to bottom`}
           onClick={() => setSide(nextSide)}
         >
           {nextSide === "right" ? <PanelRight /> : <PanelBottom />}
         </DockAction>
         <DockAction
-          label={gt("Open in separate window")}
+          label={gt`Open in separate window`}
           onClick={() => void previewBridge?.openDevTools(tabId, { detach: true })}
         >
           <SquareArrowOutUpRight />
         </DockAction>
         <DockAction
-          label={gt("Close DevTools")}
+          label={gt`Close DevTools`}
           onClick={() => void previewBridge?.closeDevTools(tabId)}
         >
           <X />

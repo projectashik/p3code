@@ -34,23 +34,23 @@ export function BrowserExtensionsSettings() {
       () => false,
     );
     if (!removed) {
-      toastManager.add({ type: "error", title: gt("Unable to remove the extension") });
+      toastManager.add({ type: "error", title: gt`Unable to remove the extension` });
     }
     setExtensions(await previewBridge.listExtensions().catch(() => extensions));
     setRemovingId(null);
   };
 
   return (
-    <SettingsSection id="browser-extensions" title={gt("Extensions")}>
+    <SettingsSection id="browser-extensions" title={gt`Extensions`}>
       <SettingsUnavailableGroup
-        message={previewBridge ? undefined : gt("Only available in the desktop app.")}
+        message={previewBridge ? undefined : gt`Only available in the desktop app.`}
       >
         {extensions && extensions.length > 0 ? (
           extensions.map((extension) => (
             <SettingsRow
               key={extension.id}
               title={extension.name}
-              description={gt("Version {version}", { version: extension.version })}
+              description={gt`Version ${{ version: extension.version }}`}
               control={
                 <Button
                   variant="outline"
@@ -58,17 +58,15 @@ export function BrowserExtensionsSettings() {
                   disabled={removingId !== null}
                   onClick={() => void remove(extension)}
                 >
-                  {gt("Remove")}
+                  {gt`Remove`}
                 </Button>
               }
             />
           ))
         ) : (
           <SettingsRow
-            title={gt("No extensions installed")}
-            description={gt(
-              "Open chromewebstore.google.com in the browser panel and choose Add to Chrome. Extensions work in every profile except incognito.",
-            )}
+            title={gt`No extensions installed`}
+            description={gt`Open chromewebstore.google.com in the browser panel and choose Add to Chrome. Extensions work in every profile except incognito.`}
           />
         )}
       </SettingsUnavailableGroup>
