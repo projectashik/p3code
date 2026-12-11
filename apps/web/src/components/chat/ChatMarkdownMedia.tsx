@@ -43,6 +43,7 @@ export function markdownImageCopy(alt: string, src: string, title: string | unde
     .replaceAll("\\", "\\\\")
     .replaceAll("[", "\\[")
     .replaceAll("]", "\\]")
+    .replaceAll("<", "\\<")
     // Alt text is plain, so its emphasis and code marks were literal.
     .replace(/[*_`~]/g, "\\$&")
     .replace(CHARACTER_REFERENCE, "\\&");
@@ -50,7 +51,11 @@ export function markdownImageCopy(alt: string, src: string, title: string | unde
     title === undefined
       ? ""
       : ` "${title.replaceAll("\\", "\\\\").replaceAll('"', '\\"').replace(CHARACTER_REFERENCE, "\\&")}"`;
-  return markdownImageSource(escapedAlt, src, titleSuffix);
+  // A raw line break in alt or title would end the paragraph or start a new block once pasted back.
+  return markdownImageSource(escapedAlt, src, titleSuffix).replace(
+    /[\r\n]/g,
+    (lineBreak) => `&#${lineBreak.charCodeAt(0)};`,
+  );
 }
 
 /** Builds an image from alt that is already Markdown source, such as a link's label. */
@@ -59,7 +64,7 @@ export function markdownImageSource(altSource: string, src: string, titleSuffix 
 }
 
 // Raw HTML sources keep spaces and parentheses that a bare Markdown destination cannot hold.
-function markdownDestination(src: string): string {
+export function markdownDestination(src: string): string {
   // Renderers keep escapes inside a drive path literally, so it keeps its backslashes as written.
   const windowsPath = isWindowsAbsolutePath(src);
   // A literal character reference would be decoded once the copy is pasted back, and `&amp;`
