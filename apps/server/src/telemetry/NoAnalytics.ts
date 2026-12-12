@@ -7,9 +7,7 @@ import { AnalyticsService } from "./AnalyticsService.ts";
 export const layer = Layer.succeed(
   AnalyticsService,
   AnalyticsService.of({
-    record: Effect.fn("NoAnalytics.record")(function* () {
-      return false;
-    }),
+    record: Effect.fn("NoAnalytics.record")(() => Effect.succeed(false)),
     flush: Effect.void,
     recordOwners: Effect.fn("NoAnalytics.recordOwners")(function* () {}),
   }),

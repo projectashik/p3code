@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - The extension libraries take plain paths outside any Effect runtime.
+// oxlint-disable effecttsgo/node-builtin-import -- the extension libraries take plain paths outside any Effect runtime.
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
