@@ -13,6 +13,7 @@ import { userEvent } from "vite-plus/test/browser";
 import {
   compileResolvedKeybindingsConfig,
   DEFAULT_RESOLVED_KEYBINDINGS,
+  isMacPlatform,
 } from "@t3tools/shared/keybindings";
 import { isEditableFocused } from "~/lib/editableFocus";
 import { isElementOfAnyWindow, OwnerWindowContext } from "~/lib/ownerWindow";
@@ -36,6 +37,13 @@ const shortcutContext = {
   isDesktop: false,
   modelPickerOpen: false,
 };
+
+const mod = isMacPlatform(navigator.platform) ? "Meta" : "Control";
+
+const modBinding = (key: string, command: KeybindingCommand, shiftKey = false) => ({
+  command,
+  shortcut: { key, metaKey: false, ctrlKey: false, shiftKey, altKey: false, modKey: true },
+});
 
 const focusOnMount = (element: HTMLElement | null) => element?.focus();
 
@@ -581,8 +589,8 @@ it("steps find matches with Mod+G and Mod+Shift+G from the find input", async ()
   );
   await userEvent.click(screen.getByRole("searchbox", { name: "Find in thread" }));
 
-  await userEvent.keyboard("{Control>}g{/Control}");
-  await userEvent.keyboard("{Control>}{Shift>}G{/Shift}{/Control}");
+  await userEvent.keyboard(`{${mod}>}g{/${mod}}`);
+  await userEvent.keyboard(`{${mod}>}{Shift>}G{/Shift}{/${mod}}`);
 
   expect(steps).toEqual([1, -1]);
 });
@@ -590,7 +598,7 @@ it("steps find matches with Mod+G and Mod+Shift+G from the find input", async ()
 function ChatWithFindBar(props: { branchOpens: string[]; steps: number[] }) {
   useChatShortcuts({
     enabled: true,
-    keybindings: [ctrl("g", "composer.branch", true)],
+    keybindings: [modBinding("g", "composer.branch", true)],
     scriptKeybindings: [],
     getShortcutContext: () => shortcutContext,
     threadFindActive: true,
@@ -635,17 +643,17 @@ it("lets the find input take Mod+Shift+G before the branch picker binding", asyn
     options,
   );
   await userEvent.click(screen.getByRole("searchbox", { name: "Find in thread" }));
-  await userEvent.keyboard("{Control>}{Shift>}G{/Shift}{/Control}");
+  await userEvent.keyboard(`{${mod}>}{Shift>}G{/Shift}{/${mod}}`);
   expect(steps).toEqual([-1]);
   expect(branchOpens).toEqual([]);
 
   await userEvent.click(screen.getByRole("button", { name: "Previous match" }));
   steps.length = 0;
-  await userEvent.keyboard("{Control>}{Shift>}G{/Shift}{/Control}");
+  await userEvent.keyboard(`{${mod}>}{Shift>}G{/Shift}{/${mod}}`);
   expect(branchOpens).toEqual(["open"]);
 
   await userEvent.click(screen.getByRole("textbox", { name: "Composer" }));
-  await userEvent.keyboard("{Control>}{Shift>}G{/Shift}{/Control}");
+  await userEvent.keyboard(`{${mod}>}{Shift>}G{/Shift}{/${mod}}`);
   expect(steps).toEqual([]);
   expect(branchOpens).toEqual(["open", "open"]);
 });
