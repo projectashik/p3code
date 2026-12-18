@@ -5,6 +5,8 @@ const DESKTOP_RUNTIME_EXTERNAL_PREFIXES = [
   "@clerk/electron-passkeys",
   "electron-webauthn",
   "ffi-rs",
+  "koffi",
+  "@koromix/",
   "@yuuang/",
   // These resolve their preload scripts from node_modules at runtime.
   "electron-chrome-extensions",
