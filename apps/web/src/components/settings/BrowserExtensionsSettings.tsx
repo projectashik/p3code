@@ -1,4 +1,4 @@
-import type { DesktopBrowserExtension } from "@t3tools/contracts";
+import type { DesktopBrowserExtension } from "@t3tools/contracts/ipc";
 import { useGT } from "gt-react";
 import { useEffect, useState } from "react";
 
